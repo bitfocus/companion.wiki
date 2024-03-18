@@ -19,3 +19,7 @@ Once that has passed, this will be pulled into the Companion beta builds within 
 ## Removing a module
 
 If there is a need to remove a module, you will need to clone the [bundled modules repository](https://github.com/bitfocus/companion-bundled-modules), delete the folder for the module, then commit and push the changes.
+
+## Renaming a module
+
+This is described for module developers [here](https://github.com/bitfocus/companion-module-base/wiki/Renaming-your-module)
