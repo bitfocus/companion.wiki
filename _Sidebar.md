@@ -14,16 +14,6 @@
 - [[Setting up Developer Environment]]
 - [[How to move to a fork after cloning]]
 - [Module Development for 3.0](https://github.com/bitfocus/companion-module-base/wiki)
-- [Module Development for 2.0](Module-Development)
-  - [[File Structure]]
-  - [[package.json]]
-  - [[instance_skel]]
-  - [[Module Configuration]]
-  - [[Actions]]
-  - [[Feedback]]
-  - [[Presets]]
-  - [[Variables]]
-  - [[Upgrade Scripts]]
 - [[Satellite API]]
 - [[Versioning]]
 
