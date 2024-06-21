@@ -37,15 +37,15 @@ You must call this at an interval, we recommend every 2 seconds, this is to ensu
 
 Optional parameters:
 * `KEYS_TOTAL` - number of keys the device has. (default 32) Valid values varies depending on API Version:
-  - Since 1.5.1, this can be any value
+  - Since 1.5.1, this can be any integer value >= 1
   - Before 1.5.1, must be in the range 1-32
 * `KEYS_PER_ROW` - number of keys per row. (default 8) Valid values varies depending on API Version:
-  - Since 1.5.1, this can be any value
+  - Since 1.5.1, this can be any integer value >= 1
   - Before 1.5.1, must be in the range 1-8
 * `BITMAPS` - This varies depending on API Version:
   - Since 1.5.0, this is a number specifying the desired size of the bitmaps. If 0 or false, then bitmaps will not be streamed. If 1 or true, they will be 72px (default 72)
   - Before 1.5.0, this is true/false whether you want to be streamed bitmaps for display on the buttons (default true)
-* `COLORS` - true/false whether you want to be streamed colors for display on the buttons (default false)
+* `COLORS` - Since 1.6 true/false/'hex'/'rgb', before 1.6 true/false whether you want to be streamed colors for display on the buttons and in which format (default false). If you specify true or 'hex', you'll get color readouts in hexadecimal notation, if you specify 'rgb', you'll get color readouts in css rgb notation without spaces.
 * `TEXT` - true/false whether you want to be streamed button text for display on the buttons (default false)
 * `TEXT_STYLE` - (added in v1.4.0) true/false whether you want to be streamed text style information for display on the buttons (default false)
 
@@ -56,14 +56,14 @@ Optional parameters:
 #### Pressing a key
 `KEY-PRESS DEVICEID=00000 KEY=0 PRESSED=true`
 * `DEVICEID` the unique identifier used to add the device
-* `KEY` number of the key which is pressed/released
+* `KEY` number of the key which is pressed/released. Since v1.6 this can be either a legacy key number or the local row/column starting at top left with `0/0` and counting up towards bottom/right 
 * `PRESSED` true/false whether the key is pressed
 
 #### Rotating an encoder (Since v1.3.0)
 Note: there is a checkbox to enable this per bank inside Companion, allowing users to define the actions to execute
 `KEY-ROTATE DEVICEID=00000 KEY=0 DIRECTION=1`
 * `DEVICEID` the unique identifier used to add the device
-* `KEY` number of the key/encoder which is rotated
+* `KEY` number of the key/encoder which is rotated. Since v1.6 this can be either a legacy key number or the local row/column starting at top left with `0/0` and counting up towards bottom/right 
 * `DIRECTION` direction of the rotation. 1 for right, -1 for left
 
 ### Messages to receive
@@ -82,7 +82,8 @@ You must respond with `PONG payload`
 
 Optional parameters:
 * `BITMAP` base64 encoded pixel data. This is only sent for devices which were added where `BITMAPS` is enabled. Resolution follows the size defined by the `BITMAPS`, also on the version of the api. Currently encoded as 8bit RGB (this may be configurable in the future). 
-* `COLOR` hex encoded 8bit RGB color for the key. This is only sent for devices which were added where `COLORS` was true
+* `COLOR` hex or css encoded 8bit RGB color for the key background. This is only sent for devices which were added where `COLORS` was true
+* `TEXTCOLOR` hex or css encoded 8bit RGB color for the key text. This is only sent for devices which were added where `COLORS` was true (added in v1.6)
 * `TEXT` base64 encoded text as should be displayed on the key. This is only sent for devices which were added where `TEXT` was true
 * `FONT_SIZE` numeric size that should be used when displaying the text on the key. This is only sent for devices which were added where `TEXT_SYLE` was true (added in v1.4.0)
 
