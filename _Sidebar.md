@@ -6,6 +6,7 @@
 - [[Companion on the Raspberry Pi]]
 - [[Build for Another Device (Distributable Linux Build)]]
 - [[X Keys support]]
+- [[How to use a module that is not included in Companion build]]
 
 ---
 
