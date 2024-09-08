@@ -48,6 +48,17 @@ Optional parameters:
 * `COLORS` - Since 1.6 true/false/'hex'/'rgb', before 1.6 true/false whether you want to be streamed colors for display on the buttons and in which format (default false). If you specify true or 'hex', you'll get color readouts in hexadecimal notation, if you specify 'rgb', you'll get color readouts in css rgb notation without spaces.
 * `TEXT` - true/false whether you want to be streamed button text for display on the buttons (default false)
 * `TEXT_STYLE` - (added in v1.4.0) true/false whether you want to be streamed text style information for display on the buttons (default false)
+* `BRIGHTNESS` - (added in v1.7.0) true/false whether the device supporting changing brightness (default true)
+* `VARIABLES` - (added in v1.7.0) a base64 encoded json array describing any input or output variables supported for this device  
+    Each item in the array should be of the form:  
+    ```
+    {
+        "id": "some-id", // This is the identifier used when sending/receiving a value for the variable
+        "type": "input", // or "output". When set to `input`, this is a value that the satellite device produces. When `output`, a value will be streamed to the satellite device
+        "name": "My value", // A user facing name for this variable
+        "description": "Something longer about it. eg Supports values in range 0-100", // A longer user facing description of this variable
+    }
+    ```
 
 #### Removing a satellite device
 `REMOVE-DEVICE DEVICEID=00000`
@@ -65,6 +76,15 @@ Note: there is a checkbox to enable this per bank inside Companion, allowing use
 * `DEVICEID` the unique identifier used to add the device
 * `KEY` number of the key/encoder which is rotated. Since v1.6 this can be either a legacy key number or the local row/column starting at top left with `0/0` and counting up towards bottom/right 
 * `DIRECTION` direction of the rotation. 1 for right, -1 for left
+
+
+#### Updating a variable (Since v1.7.0)
+This can be used when input variables are defined as part of `ADD-DEVICE`.
+
+`SET-VARIABLE-VALUE DEVICEID=00000 VARIABLE=some-id VALUE="abc="`
+* `DEVICEID` the unique identifier used to add the device
+* `VARIABLE` the id of the variable being updated
+* `VALUE` the value of the variable, base64 encoded. The encoding is so that special characters and newlines don't have to be escaped, avoiding a wide range of easy to trigger bugs.
 
 ### Messages to receive
 No responses are expected to these unless stated below, and to do so will result in an error.
@@ -98,3 +118,10 @@ Note: expect more parameters to be added to this message over time. Some could i
 * `DEVICEID` the unique identifier of the device
 * `VALUE` brightness number in range 0-100
 
+#### Update of a variable (Since v1.7.0)
+This can be received when output variables are defined as part of `ADD-DEVICE`.
+
+`VARIABLE-VALUE DEVICEID=00000 VARIABLE=some-id VALUE="abc="`
+* `DEVICEID` the unique identifier used to add the device
+* `VARIABLE` the id of the variable being updated
+* `VALUE` the value of the variable, base64 encoded. The encoding is so that special characters and newlines don't have to be escaped, avoiding a wide range of easy to trigger bugs.
