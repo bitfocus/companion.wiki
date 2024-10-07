@@ -63,6 +63,6 @@ Once you have done this, in a terminal (the console window inside vscode is perf
 
 You can now run Companion with `yarn dev`
 
-By default this will serve the prebuilt version of the webui, which will not update as you make changes. If you wish to run the webui in development mode in a second terminal window/tab run `yarn dev-webui`. This will launch the development version of the webui on a different port, typically http://localhost:3000
+By default this will serve the prebuilt version of the webui, which will not update as you make changes. If you wish to run the webui in development mode in a second terminal window/tab run `yarn dev-webui`. This will launch the development version of the webui on a different port, typically http://localhost:5173
 
 This will run the 'headless' version of Companion, without the red launcher window. If you want to run with that, you can cd into the `launcher` folder and run `yarn dev`. On WSL this may require additional dependencies to be installed.
