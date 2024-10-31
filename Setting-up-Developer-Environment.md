@@ -29,9 +29,9 @@ Our recommendation is to use [fnm](https://github.com/Schniz/fnm#installation) I
 Once you have installed fnm execute the following in a terminal, to install node.js v18 and make it be the default.
 
 ```
-fnm install 18
-fnm use 18
-fnm default 18
+fnm install 22
+fnm use 22
+fnm default 22
 corepack enable
 ```
 
