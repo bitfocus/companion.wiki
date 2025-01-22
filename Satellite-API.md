@@ -5,6 +5,8 @@ This page documents the protocol. The intention is to only ever add non-breaking
 ## API Spec
 
 The server by default runs on port TCP 16622, but this will become configurable in the future. You should make sure to support alternate ports to allow for future compatibility as well as firewalls or router port forwarding.  
+As of Companion 3.5, it is also possible to use this protocol over websockets, with a default port of 16623.
+
 Each message is presented as a line, with a `\n` or `\r\n` terminator.  
 Messages follow the general format of `COMMAND-NAME ARG1=VAL1 ARG2=true ARG3="VAL3 with spaces"\n`. 
 Key numbers are in the range of 0-31.  
