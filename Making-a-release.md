@@ -11,6 +11,8 @@ Make a tag off of the `stable-x.x` branch, matching the release version you are 
 
 ### Companion Core
 
+__This will need updating when doing 4.0, not all of it is relevant anymore__
+
 * Run the module sync workflow to update the modules included.
 * Starting on the main branch, ensure your local copy is up to date
 * create and push a `stable-x.x` branch, we will work from this from now on
