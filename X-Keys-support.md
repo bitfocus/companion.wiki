@@ -6,13 +6,12 @@ For now this behaviour is configurable, and supports the old flow of spanning mu
 Almost every model should be supported, but we have not been able to test them all. Let us know if one doesn't work, and we can see if it can be.
 
 ## Feedback ##
-The xkeys red backlight will respond to programmed feedback. When the red value of a background color is above 125 the button red light will go on
+The xkeys backlight will respond to programmed feedback. 
+For older models which only support red/blue backlight, we will approximate the colours as best as possible.
 
 ## T-Bar ##
 When your model has a t-bar, it will update the variable $(internal:t-bar) you can use this variable in other modules. 
 
-## Page offset ##
-Its possible to create an offset for when the button presses start. Look for it in the surface settings.
 
 
 
