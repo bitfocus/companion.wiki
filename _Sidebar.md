@@ -32,4 +32,4 @@
 **Maintainer Docs**
 
 - [[Module Management]]
-- [[Making a release]]
+- [[Making a release of Companion]]
