@@ -1,23 +1,14 @@
+This is the release procedure for Companion, not for modules. You probably don't want this file.
 
 ## Major/minor release
 
-### Preparing the modules repository
-
-First, start off in https://github.com/bitfocus/companion-bundled-modules.
-
-Make sure that all the required module updates are in main, and create a `stable-x.x` branch off of main, named after the new release.
-
-Make a tag off of the `stable-x.x` branch, matching the release version you are producing.
-
 ### Companion Core
 
-__This will need updating when doing 4.0, not all of it is relevant anymore__
+__This will need reviewing when doing 4.0, not all of it is relevant anymore__
 
-* Run the module sync workflow to update the modules included.
 * Starting on the main branch, ensure your local copy is up to date
 * create and push a `stable-x.x` branch, we will work from this from now on
 * Ensure the changelog is updated for the release
-  * There is a script which can check which modules changed `yarn zx tools/list_changed_modules.mjs v3.1.2 v3.2.0`
 * Ensure the version in the root `package.json` is correct.
 * Commit and push any changes you have made
 * Tag and push the new release from your `stable-x.x` branch.
@@ -32,6 +23,8 @@ __This will need updating when doing 4.0, not all of it is relevant anymore__
 
 
 ## Patch release
+
+__This will need reviewing post 4.0, not all of it is relevant anymore__
 
 ### Backport module patches
 You can run the script `yarn zx tools/backport_module_changes.mjs a stable-3.2` (use the correct branch name at the end).  
