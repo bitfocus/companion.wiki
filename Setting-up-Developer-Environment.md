@@ -28,8 +28,8 @@ If you want to use USB-devices at WSL, it gets really complicated because they a
 - Install the software on your guest Linux to receive the USB data and some dependencies. Assuming Ubuntu 20 or 22 run:
 
 ```
-sudo apt install linux-tools-5.4.0-77-generic hwdata
-sudo update-alternatives --install /usr/local/bin/usbip usbip /usr/lib/linux-tools/5.4.0-77-generic/usbip 20
+sudo apt install linux-tools-virtual hwdata
+sudo update-alternatives --install /usr/local/bin/usbip usbip /usr/lib/linux-tools/*/usbip 20
 ```
 
 - Like on other Linux distributions the virtual USB devices will only be accessible from the root user. To make them accessible to regular users, you need to add new udev rules. `sudo nano /etc/udev/rules.d/50-companion.rules` will open an editor.
