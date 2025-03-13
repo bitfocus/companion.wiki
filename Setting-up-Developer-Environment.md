@@ -81,7 +81,7 @@ TODO - we should recommend a free git gui tool
 
 ### 2a) Linux dependencies
 
-If you are using linux, you should follow the dependencies and udev rules steps as described in the README included in the release builds https://github.com/bitfocus/companion/tree/beta/assets/linux.
+If you are using linux, you should follow the dependencies and udev rules steps as described in the README included in the release builds https://github.com/bitfocus/companion/tree/main/assets/linux.
 
 For WSL, you should follow the dependencies portion.
 
