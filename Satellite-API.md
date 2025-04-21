@@ -83,7 +83,7 @@ Note: there is a checkbox to enable this per bank inside Companion, allowing use
 #### Updating a variable (Since v1.7.0)
 This can be used when input variables are defined as part of `ADD-DEVICE`.
 
-`SET-VARIABLE-VALUE DEVICEID=00000 VARIABLE=some-id VALUE="abc="`
+`SET-VARIABLE-VALUE DEVICEID=00000 VARIABLE="some-id" VALUE="abc="`
 * `DEVICEID` the unique identifier used to add the device
 * `VARIABLE` the id of the variable being updated
 * `VALUE` the value of the variable, base64 encoded. The encoding is so that special characters and newlines don't have to be escaped, avoiding a wide range of easy to trigger bugs.
@@ -123,7 +123,7 @@ Note: expect more parameters to be added to this message over time. Some could i
 #### Update of a variable (Since v1.7.0)
 This can be received when output variables are defined as part of `ADD-DEVICE`.
 
-`VARIABLE-VALUE DEVICEID=00000 VARIABLE=some-id VALUE="abc="`
+`VARIABLE-VALUE DEVICEID=00000 VARIABLE="some-id" VALUE="abc="`
 * `DEVICEID` the unique identifier used to add the device
 * `VARIABLE` the id of the variable being updated
 * `VALUE` the value of the variable, base64 encoded. The encoding is so that special characters and newlines don't have to be escaped, avoiding a wide range of easy to trigger bugs.
