@@ -61,6 +61,7 @@ Optional parameters:
         "description": "Something longer about it. eg Supports values in range 0-100", // A longer user facing description of this variable
     }
     ```
+* `PINCODE_LOCK` - (added in v1.8.0) you can set to indicate that you will handle display of the pincode locked state. set to `FULL` to indicate that you will handle display and input or to `PARTIAL` to indicate that you will handle display and the user will not be able to input a pincode. (Partial mode has no difference in behaviour currently, but we will utilise it in the future)
 
 #### Removing a satellite device
 `REMOVE-DEVICE DEVICEID=00000`
@@ -87,6 +88,15 @@ This can be used when input variables are defined as part of `ADD-DEVICE`.
 * `DEVICEID` the unique identifier used to add the device
 * `VARIABLE` the id of the variable being updated
 * `VALUE` the value of the variable, base64 encoded. The encoding is so that special characters and newlines don't have to be escaped, avoiding a wide range of easy to trigger bugs.
+
+#### Pincode key press (Since v1.8.0)
+When handling the pincode locked state yourself, report a pincode key was pressed
+
+`PINCODE-KEY DEVICEID=00000 KEY=1`
+* `DEVICEID` the unique identifier used to add the device
+* `KEY` the value of the pressed key (0-9)
+
+Note: depending on your surface, this may not translate directly to a button press.
 
 ### Messages to receive
 No responses are expected to these unless stated below, and to do so will result in an error.
@@ -127,3 +137,15 @@ This can be received when output variables are defined as part of `ADD-DEVICE`.
 * `DEVICEID` the unique identifier used to add the device
 * `VARIABLE` the id of the variable being updated
 * `VALUE` the value of the variable, base64 encoded. The encoding is so that special characters and newlines don't have to be escaped, avoiding a wide range of easy to trigger bugs.
+
+#### Locked state update (Since v1.8.0)
+This can be received when `PINCODE_LOCK` was specified when addign the device
+
+`LOCKED-STATE DEVICEID=00000 LOCKED=true CHARACTER_COUNT=0`
+* `DEVICEID` the unique identifier used to add the device
+* `LOCKED` whether the surface is locked
+* `CHARACTER_COUNT` how many characters have been entered for the pincode
+
+Between this reporting `LOCKED=true` and `LOCKED=false`, you will not receive any other drawing messages, and any input messages you send will be ignored.
+
+
