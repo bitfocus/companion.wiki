@@ -18,7 +18,7 @@ __This will need reviewing when doing 4.0, not all of it is relevant anymore__
 * Make sure the builds complete successfully, retry the runs if they fail
 * Once the builds have completed, run the [CompanionPi](https://github.com/bitfocus/companion-pi/actions/workflows/companionpi.yml) workflow to produce the new image, providing the name of the git tag you just created.
 * Ask bitfocus to make a facebook post
-* Back on the `beta` branch, update the version number to be for the next minor version (eg 3.1.0 should become 3.2.0) and add the new version as an entry in `launcher/Paths.cjs`
+* Back on the `main` branch, update the version number to be for the next minor version (eg 3.1.0 should become 3.2.0) and add the new version as an entry in `shared-lib/lib/Paths.cts`
 * Run the release, and make sure the top bar doesnt report the build as experimental or out of date
 
 
