@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Getting Started Beginners Guide]]
 - [[Companion on the Raspberry Pi]]
+- [[Using a reverse proxy]]
 - [[Build for Another Device (Distributable Linux Build)]]
 - [[X Keys support]]
 - [[How to use a module that is not included in Companion build]]
