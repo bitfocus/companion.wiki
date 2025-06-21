@@ -5,7 +5,7 @@ Sometimes it can be desirable to serve companion through a reverse proxy.
 Generally, there is nothing special needed for this, a complete nginx config is:
 ```
 	location / {
-		set $upstream http://127.0.0.1:8000;
+		proxy_pass http://127.0.0.1:8000/;
 		
 		proxy_set_header Host $http_host;
 		proxy_set_header X-Real-IP $remote_addr;
@@ -27,7 +27,7 @@ As of **Companion 4.1** this is now possible. It is not widely used, so it is po
 ```
 location /my-subpath-here/ {
 		proxy_set_header Companion-custom-prefix "my-subpath-here";
-		set $upstream http://127.0.0.1:8000;
+		proxy_pass http://127.0.0.1:8000/;
 		
 		proxy_set_header Host $http_host;
 		proxy_set_header X-Real-IP $remote_addr;
