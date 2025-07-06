@@ -8,7 +8,7 @@ The following will also work for developing modules, if you prefer the more manu
 Many AV users work on Windows, setting up a developers environment is a bit harder then on OSX or Linux. The key is combining linux on Windows. You are installing Linux side-by-side on windows.
 
 First install Windows Subsystem for Linux version 2 (WSL2),   
-WSL is included with Windows but needs to be activated. Follow (Microsoft’s installation instructions)[https://learn.microsoft.com/en-us/windows/wsl/setup/environment](https://learn.microsoft.com/en-us/windows/wsl/setup/environment). 
+WSL is included with Windows but needs to be activated. Follow [Microsoft’s installation instructions](https://learn.microsoft.com/en-us/windows/wsl/setup/environment). 
 
 Basically, open a command or powershell window and type  
 ~~~  
