@@ -75,6 +75,7 @@ Optional parameters:
 
 #### Rotating an encoder (Since v1.3.0)
 Note: there is a checkbox to enable this per bank inside Companion, allowing users to define the actions to execute
+
 `KEY-ROTATE DEVICEID=00000 KEY=0 DIRECTION=1`
 * `DEVICEID` the unique identifier used to add the device
 * `KEY` number of the key/encoder which is rotated. Since v1.6 this can be either a legacy key number or the local row/column starting at top left with `0/0` and counting up towards bottom/right 
