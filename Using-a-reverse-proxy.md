@@ -2,7 +2,7 @@ Sometimes it can be desirable to serve companion through a reverse proxy.
 
 > If you have an example for another reverse proxy, feel free to open a github issue to get it added here.
 
-Generally, there is nothing special needed for this, a complete nginx config is:
+Generally, there is nothing special needed for this other than ensuring that websockets are handled, a complete nginx config is:
 ```
 	location / {
 		proxy_pass http://127.0.0.1:8000/;
